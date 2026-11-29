@@ -1,6 +1,5 @@
 import 'package:app_ui_kit/app_ui_kit.dart';
 import 'package:app_ui_kit_showcase/home_page.dart';
-
 import 'package:flutter/material.dart';
 
 void main() {

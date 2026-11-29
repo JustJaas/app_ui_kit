@@ -3,14 +3,15 @@ import 'package:app_ui_kit_showcase/data/orders_sample_data.dart';
 import 'package:app_ui_kit_showcase/widgets/variation_menu.dart';
 import 'package:flutter/material.dart';
 
-class OrdersPage extends StatefulWidget {
-  const OrdersPage({super.key});
+class OrdersPageDemo extends StatefulWidget {
+  const OrdersPageDemo({super.key});
 
   @override
-  State<OrdersPage> createState() => _OrdersPageState();
+  State<OrdersPageDemo> createState() => _OrdersPageDemoState();
 }
 
-class _OrdersPageState extends State<OrdersPage> {
+// El State es privado y vive junto a su widget (convención de Flutter).
+class _OrdersPageDemoState extends State<OrdersPageDemo> {
   static const List<String> _variations = <String>[
     'Con datos',
     'Un solo pedido',
@@ -22,6 +23,15 @@ class _OrdersPageState extends State<OrdersPage> {
 
   int _variation = 0;
 
+  AppContentStatus get _status {
+    return switch (_variation) {
+      3 => AppContentStatus.loading,
+      4 => AppContentStatus.empty,
+      5 => AppContentStatus.error,
+      _ => AppContentStatus.content,
+    };
+  }
+
   List<(String, String, String, AppStatusType)> get _orders {
     return switch (_variation) {
       1 => OrdersSampleData.orders.take(1).toList(),
@@ -30,14 +40,14 @@ class _OrdersPageState extends State<OrdersPage> {
     };
   }
 
-  Widget _buildList() {
+  @override
+  Widget build(BuildContext context) {
     final List<(String, String, String, AppStatusType)> orders = _orders;
 
-    return ListView.separated(
-      padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+    return AppListPage(
+      title: 'Mis pedidos',
+      status: _status,
       itemCount: orders.length,
-      separatorBuilder: (BuildContext context, int index) =>
-          const SizedBox(height: AppSpacing.sm),
       itemBuilder: (BuildContext context, int index) {
         final (String title, String detail, String status, AppStatusType type) =
             orders[index];
@@ -49,28 +59,7 @@ class _OrdersPageState extends State<OrdersPage> {
           onTap: () {},
         );
       },
-    );
-  }
-
-  Widget _buildBody() {
-    return switch (_variation) {
-      3 => const Center(child: AppLoader(message: 'Cargando pedidos...')),
-      4 => AppEmptyState(
-          title: 'Aún no tienes pedidos',
-          message: 'Cuando hagas tu primera compra aparecerá aquí.',
-          icon: Icons.shopping_bag_outlined,
-          actionLabel: 'Explorar productos',
-          onAction: () {},
-        ),
-      5 => AppErrorState(message: 'Sin conexión a internet.', onRetry: () {}),
-      _ => _buildList(),
-    };
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AppListTemplate(
-      title: 'Mis pedidos',
+      header: const AppSearchField(hint: 'Buscar pedido'),
       actions: <Widget>[
         VariationMenu(
           labels: _variations,
@@ -78,8 +67,15 @@ class _OrdersPageState extends State<OrdersPage> {
           onSelected: (int value) => setState(() => _variation = value),
         ),
       ],
-      header: const AppSearchField(hint: 'Buscar pedido'),
-      body: _buildBody(),
+      onRefresh: () async {},
+      loadingMessage: 'Cargando pedidos...',
+      emptyTitle: 'Aún no tienes pedidos',
+      emptyMessage: 'Cuando hagas tu primera compra aparecerá aquí.',
+      emptyIcon: Icons.shopping_bag_outlined,
+      emptyActionLabel: 'Explorar productos',
+      onEmptyAction: () {},
+      errorMessage: 'Sin conexión a internet.',
+      onRetry: () {},
     );
   }
 }

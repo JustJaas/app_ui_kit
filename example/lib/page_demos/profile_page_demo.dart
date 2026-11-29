@@ -2,19 +2,20 @@ import 'package:app_ui_kit/app_ui_kit.dart';
 import 'package:app_ui_kit_showcase/widgets/variation_menu.dart';
 import 'package:flutter/material.dart';
 
-class ProfilePage extends StatefulWidget {
-  const ProfilePage({super.key});
+class ProfilePageDemo extends StatefulWidget {
+  const ProfilePageDemo({super.key});
 
   @override
-  State<ProfilePage> createState() => _ProfilePageState();
+  State<ProfilePageDemo> createState() => _ProfilePageDemoState();
 }
 
-class _ProfilePageState extends State<ProfilePage> {
+class _ProfilePageDemoState extends State<ProfilePageDemo> {
   static const List<String> _variations = <String>[
     'Perfil completo',
     'Nombre muy largo',
     'Perfil incompleto',
     'Cargando',
+    'Error',
   ];
 
   int _variation = 0;
@@ -25,6 +26,14 @@ class _ProfilePageState extends State<ProfilePage> {
         : 'María Quispe';
   }
 
+  AppContentStatus get _status {
+    return switch (_variation) {
+      3 => AppContentStatus.loading,
+      4 => AppContentStatus.error,
+      _ => AppContentStatus.content,
+    };
+  }
+
   Widget _buildHeader(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
@@ -33,11 +42,8 @@ class _ProfilePageState extends State<ProfilePage> {
       children: <Widget>[
         AppAvatar(label: _name, size: AppAvatarSize.large),
         const SizedBox(height: AppSpacing.md),
-        Text(
-          _name,
-          textAlign: TextAlign.center,
-          style: textTheme.headlineSmall,
-        ),
+        Text(_name,
+            textAlign: TextAlign.center, style: textTheme.headlineSmall),
         const SizedBox(height: AppSpacing.xs),
         Text(
           'maria.quispe@ejemplo.com',
@@ -125,10 +131,10 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     final bool isIncomplete = _variation == 2;
-    final bool isLoading = _variation == 3;
 
-    return AppDetailTemplate(
+    return AppDetailPage(
       title: 'Mi perfil',
+      status: _status,
       actions: <Widget>[
         VariationMenu(
           labels: _variations,
@@ -146,20 +152,19 @@ class _ProfilePageState extends State<ProfilePage> {
             )
           : null,
       header: _buildHeader(context),
-      sections: isLoading
-          ? const <Widget>[
-              Center(child: AppLoader(message: 'Cargando actividad...')),
-            ]
-          : <Widget>[
-              _buildInfoSection(context, isIncomplete),
-              _buildActivitySection(),
-            ],
+      sections: <Widget>[
+        _buildInfoSection(context, isIncomplete),
+        _buildActivitySection(),
+      ],
       bottomAction: AppButton(
         label: 'Editar perfil',
         variant: AppButtonVariant.outlined,
         isExpanded: true,
         onPressed: () {},
       ),
+      loadingMessage: 'Cargando perfil...',
+      errorMessage: 'No pudimos cargar tu perfil.',
+      onRetry: () {},
     );
   }
 }

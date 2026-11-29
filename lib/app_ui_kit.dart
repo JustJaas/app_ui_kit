@@ -11,8 +11,10 @@
 /// - **Plantillas:** [AppListTemplate], [AppFormTemplate],
 ///   [AppDetailTemplate].
 ///
-/// Las **páginas** (una plantilla con contenido real y sus variaciones) se
-/// muestran en la app showcase (`example/`), no forman parte de la API.
+/// - **Páginas:** [AppLoginPage], [AppListPage], [AppDetailPage]: una plantilla
+///   con su contenido y el manejo de estados ya resueltos. La app solo aporta
+///   los datos. La app showcase (`example/`) las muestra con contenido real y
+///   sus variaciones.
 ///
 /// ```dart
 /// MaterialApp(
@@ -35,6 +37,7 @@ export 'src/atoms/app_chip.dart';
 export 'src/atoms/app_loader.dart';
 export 'src/atoms/app_loader_size.dart';
 export 'src/atoms/app_text_field.dart';
+export 'src/common/app_content_status.dart';
 export 'src/common/app_status_type.dart';
 export 'src/molecules/app_banner.dart';
 export 'src/molecules/app_card.dart';
@@ -44,6 +47,9 @@ export 'src/molecules/app_search_field.dart';
 export 'src/molecules/app_section.dart';
 export 'src/organisms/app_empty_state.dart';
 export 'src/organisms/app_error_state.dart';
+export 'src/pages/app_detail_page.dart';
+export 'src/pages/app_list_page.dart';
+export 'src/pages/app_login_page.dart';
 export 'src/templates/app_detail_template.dart';
 export 'src/templates/app_form_template.dart';
 export 'src/templates/app_list_template.dart';

@@ -12,9 +12,9 @@ import 'package:app_ui_kit_showcase/component_demos/text_fields_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/typography_demo.dart';
 import 'package:app_ui_kit_showcase/models/showcase_category.dart';
 import 'package:app_ui_kit_showcase/models/showcase_item.dart';
-import 'package:app_ui_kit_showcase/pages/login_page.dart';
-import 'package:app_ui_kit_showcase/pages/orders_page.dart';
-import 'package:app_ui_kit_showcase/pages/profile_page.dart';
+import 'package:app_ui_kit_showcase/page_demos/login_page_demo.dart';
+import 'package:app_ui_kit_showcase/page_demos/orders_page_demo.dart';
+import 'package:app_ui_kit_showcase/page_demos/profile_page_demo.dart';
 import 'package:app_ui_kit_showcase/templates/detail_template_demo.dart';
 import 'package:app_ui_kit_showcase/templates/form_template_demo.dart';
 import 'package:app_ui_kit_showcase/templates/list_template_demo.dart';
@@ -137,28 +137,29 @@ class ShowcaseCatalog {
     ),
     ShowcaseCategory(
       title: 'Páginas',
-      subtitle: 'Plantillas con contenido real y sus variaciones',
+      subtitle: 'Páginas del kit con contenido real y sus variaciones',
       icon: Icons.article_outlined,
       items: <ShowcaseItem>[
         ShowcaseItem(
           title: 'Inicio de sesión',
           description:
-              'Formulario: normal, con errores, enviando y error del servidor',
+              'AppLoginPage: normal, con errores, enviando y error del servidor',
           isFullScreen: true,
-          builder: (BuildContext context) => const LoginPage(),
+          builder: (BuildContext context) => const LoginPageDemo(),
         ),
         ShowcaseItem(
           title: 'Mis pedidos',
           description:
-              'Lista: con datos, textos largos, cargando, vacío y error',
+              'AppListPage: con datos, textos largos, cargando, vacío y error',
           isFullScreen: true,
-          builder: (BuildContext context) => const OrdersPage(),
+          builder: (BuildContext context) => const OrdersPageDemo(),
         ),
         ShowcaseItem(
           title: 'Mi perfil',
-          description: 'Detalle: completo, nombre largo, incompleto y cargando',
+          description:
+              'AppDetailPage: completo, nombre largo, incompleto, cargando y error',
           isFullScreen: true,
-          builder: (BuildContext context) => const ProfilePage(),
+          builder: (BuildContext context) => const ProfilePageDemo(),
         ),
       ],
     ),
