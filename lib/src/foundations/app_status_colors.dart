@@ -1,5 +1,5 @@
 import 'package:app_ui_kit/src/common/app_status_type.dart';
-import 'package:app_ui_kit/src/theme/app_semantic_colors.dart';
+import 'package:app_ui_kit/src/foundations/app_semantic_colors.dart';
 import 'package:flutter/material.dart';
 
 /// Colores resueltos para un [AppStatusType] según el tema actual.

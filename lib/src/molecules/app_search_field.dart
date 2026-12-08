@@ -1,7 +1,9 @@
+import 'package:app_ui_kit/src/atoms/app_icon_button.dart';
 import 'package:app_ui_kit/src/atoms/app_text_field.dart';
 import 'package:flutter/material.dart';
 
-/// Campo de búsqueda: un `AppTextField` con ícono de lupa y botón para limpiar.
+/// Campo de búsqueda: un `AppTextField` con ícono de lupa y un `AppIconButton`
+/// para limpiar.
 ///
 /// Maneja internamente su controlador, de modo que la pantalla solo recibe el
 /// texto mediante [onChanged] o [onSubmitted].
@@ -58,9 +60,9 @@ class _AppSearchFieldState extends State<AppSearchField> {
       onSubmitted: widget.onSubmitted,
       suffix: _controller.text.isEmpty
           ? null
-          : IconButton(
+          : AppIconButton(
+              icon: Icons.close,
               tooltip: 'Limpiar',
-              icon: const Icon(Icons.close),
               onPressed: _clear,
             ),
     );

@@ -1,6 +1,7 @@
 import 'package:app_ui_kit/src/atoms/app_loader_size.dart';
-import 'package:app_ui_kit/src/tokens/app_sizes.dart';
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
+import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
 import 'package:flutter/material.dart';
 
 /// Indicador de carga circular, con un mensaje opcional debajo.
@@ -24,17 +25,17 @@ class AppLoader extends StatelessWidget {
 
   double get _diameter {
     return switch (size) {
-      AppLoaderSize.small => AppSizes.loaderSm,
-      AppLoaderSize.medium => AppSizes.loaderMd,
-      AppLoaderSize.large => AppSizes.loaderLg,
+      AppLoaderSize.small => AppDimensions.loaderSmall,
+      AppLoaderSize.medium => AppDimensions.loaderMedium,
+      AppLoaderSize.large => AppDimensions.loaderLarge,
     };
   }
 
   double get _strokeWidth {
     return switch (size) {
-      AppLoaderSize.small => 2,
-      AppLoaderSize.medium => 3,
-      AppLoaderSize.large => 4,
+      AppLoaderSize.small => AppDimensions.loaderStrokeSmall,
+      AppLoaderSize.medium => AppDimensions.loaderStrokeMedium,
+      AppLoaderSize.large => AppDimensions.loaderStrokeLarge,
     };
   }
 
@@ -56,7 +57,7 @@ class AppLoader extends StatelessWidget {
           ),
         ),
         if (messageText != null) ...<Widget>[
-          const SizedBox(height: AppSpacing.md),
+          SizedBox(height: AppLayout.gap(AppGapSize.md)),
           Text(
             messageText,
             textAlign: TextAlign.center,

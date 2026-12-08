@@ -1,8 +1,12 @@
-import 'package:app_ui_kit/src/organisms/app_empty_state.dart';
+import 'package:app_ui_kit/src/atoms/app_button.dart';
+import 'package:app_ui_kit/src/atoms/app_button_variant.dart';
+import 'package:app_ui_kit/src/atoms/app_gap.dart';
+import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/molecules/app_state_message.dart';
 import 'package:flutter/material.dart';
 
-/// Mensaje de error con un botón para reintentar. Reutiliza `AppEmptyState`
-/// con un ícono y un color de error.
+/// Mensaje de error con un botón para reintentar.
 class AppErrorState extends StatelessWidget {
   /// Crea un estado de error con el [message] indicado.
   const AppErrorState({
@@ -27,13 +31,31 @@ class AppErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppEmptyState(
-      title: title,
-      message: message,
-      icon: Icons.cloud_off_outlined,
-      iconColor: Theme.of(context).colorScheme.error,
-      actionLabel: onRetry == null ? null : retryLabel,
-      onAction: onRetry,
+    final VoidCallback? retryCallback = onRetry;
+
+    return Center(
+      child: Padding(
+        padding: AppLayout.statePadding,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            AppStateMessage(
+              title: title,
+              message: message,
+              icon: Icons.cloud_off_outlined,
+              iconColor: Theme.of(context).colorScheme.error,
+            ),
+            if (retryCallback != null) ...<Widget>[
+              const AppGap.vertical(AppGapSize.lg),
+              AppButton(
+                label: retryLabel,
+                onPressed: retryCallback,
+                variant: AppButtonVariant.outlined,
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }

@@ -1,12 +1,13 @@
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/atoms/app_gap.dart';
+import 'package:app_ui_kit/src/atoms/app_text.dart';
+import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
+import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
+import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
 import 'package:flutter/material.dart';
 
 /// Plantilla para pantallas con un formulario (inicio de sesión, registro,
 /// edición de datos).
-///
-/// **Estructura, de arriba abajo:** título, descripción, banner opcional,
-/// campos, acción principal y acción secundaria. El contenido se desplaza si no
-/// cabe y se limita a un ancho máximo en pantallas grandes.
 class AppFormTemplate extends StatelessWidget {
   /// Crea la plantilla con los [fields] y la [primaryAction] indicados.
   const AppFormTemplate({
@@ -46,11 +47,8 @@ class AppFormTemplate extends StatelessWidget {
   /// Acciones al final de la barra superior.
   final List<Widget>? actions;
 
-  static const double _maxWidth = 480;
-
   @override
   Widget build(BuildContext context) {
-    final TextTheme textTheme = Theme.of(context).textTheme;
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final String? barTitle = appBarTitle;
     final String? descriptionText = description;
@@ -61,42 +59,44 @@ class AppFormTemplate extends StatelessWidget {
       appBar: (barTitle == null && actions == null)
           ? null
           : AppBar(
-              title: barTitle == null ? null : Text(barTitle),
+              title: barTitle == null
+                  ? null
+                  : AppText(barTitle, variant: AppTextVariant.titleLarge),
               actions: actions,
             ),
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _maxWidth),
+            constraints: const BoxConstraints(
+              maxWidth: AppDimensions.formMaxWidth,
+            ),
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
+              padding: AppLayout.formPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  Text(title, style: textTheme.headlineSmall),
+                  AppText(title, variant: AppTextVariant.headlineSmall),
                   if (descriptionText != null) ...<Widget>[
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
+                    const AppGap.vertical(AppGapSize.sm),
+                    AppText(
                       descriptionText,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                      color: colorScheme.onSurfaceVariant,
                     ),
                   ],
-                  const SizedBox(height: AppSpacing.lg),
+                  const AppGap.vertical(AppGapSize.lg),
                   if (bannerWidget != null) ...<Widget>[
                     bannerWidget,
-                    const SizedBox(height: AppSpacing.md),
+                    const AppGap.vertical(AppGapSize.md),
                   ],
                   for (final Widget field in fields) ...<Widget>[
                     field,
-                    const SizedBox(height: AppSpacing.md),
+                    const AppGap.vertical(AppGapSize.md),
                   ],
-                  const SizedBox(height: AppSpacing.sm),
+                  const AppGap.vertical(AppGapSize.sm),
                   primaryAction,
                   if (secondaryWidget != null) ...<Widget>[
-                    const SizedBox(height: AppSpacing.sm),
+                    const AppGap.vertical(AppGapSize.sm),
                     secondaryWidget,
                   ],
                 ],

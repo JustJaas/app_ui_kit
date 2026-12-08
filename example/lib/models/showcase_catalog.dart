@@ -1,14 +1,17 @@
+import 'package:app_ui_kit_showcase/component_demos/avatars_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/badges_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/banners_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/buttons_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/cards_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/chips_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/colors_demo.dart';
+import 'package:app_ui_kit_showcase/component_demos/list_items_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/loaders_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/search_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/spacing_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/states_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/text_fields_demo.dart';
+import 'package:app_ui_kit_showcase/component_demos/text_icons_demo.dart';
 import 'package:app_ui_kit_showcase/component_demos/typography_demo.dart';
 import 'package:app_ui_kit_showcase/models/showcase_category.dart';
 import 'package:app_ui_kit_showcase/models/showcase_item.dart';
@@ -46,7 +49,7 @@ class ShowcaseCatalog {
     ),
     ShowcaseCategory(
       title: 'Átomos',
-      subtitle: 'Componentes básicos e indivisibles',
+      subtitle: 'Componentes básicos: solo usan Flutter y foundations',
       icon: Icons.circle_outlined,
       items: <ShowcaseItem>[
         ShowcaseItem(
@@ -74,22 +77,37 @@ class ShowcaseCatalog {
           description: 'Etiquetas de estado',
           builder: (BuildContext context) => const BadgesDemo(),
         ),
-      ],
-    ),
-    ShowcaseCategory(
-      title: 'Moléculas',
-      subtitle: 'Combinaciones de átomos',
-      icon: Icons.bubble_chart_outlined,
-      items: <ShowcaseItem>[
+        ShowcaseItem(
+          title: 'Avatares',
+          description: 'Iniciales o ícono, en tres tamaños',
+          builder: (BuildContext context) => const AvatarsDemo(),
+        ),
+        ShowcaseItem(
+          title: 'Texto, íconos y espacios',
+          description: 'AppText, AppIcon, AppIconButton y AppGap',
+          builder: (BuildContext context) => const TextIconsDemo(),
+        ),
         ShowcaseItem(
           title: 'Cards',
           description: 'Elevada, con borde y rellena; pulsables',
           builder: (BuildContext context) => const CardsDemo(),
         ),
+      ],
+    ),
+    ShowcaseCategory(
+      title: 'Moléculas',
+      subtitle: 'Combinaciones de átomos (solo usan átomos)',
+      icon: Icons.bubble_chart_outlined,
+      items: <ShowcaseItem>[
         ShowcaseItem(
           title: 'Banners',
           description: 'Mensajes de información, éxito, advertencia y error',
           builder: (BuildContext context) => const BannersDemo(),
+        ),
+        ShowcaseItem(
+          title: 'Ítems y secciones',
+          description: 'AppListItem, AppSection y AppStateMessage',
+          builder: (BuildContext context) => const ListItemsDemo(),
         ),
         ShowcaseItem(
           title: 'Campo de búsqueda',
@@ -100,7 +118,7 @@ class ShowcaseCatalog {
     ),
     ShowcaseCategory(
       title: 'Organismos',
-      subtitle: 'Secciones completas de interfaz',
+      subtitle: 'Secciones completas (usan moléculas y átomos)',
       icon: Icons.view_agenda_outlined,
       items: <ShowcaseItem>[
         ShowcaseItem(

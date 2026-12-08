@@ -1,4 +1,6 @@
 import 'package:app_ui_kit/src/atoms/app_loader.dart';
+import 'package:app_ui_kit/src/atoms/app_text.dart';
+import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
 import 'package:app_ui_kit/src/common/app_content_status.dart';
 import 'package:app_ui_kit/src/organisms/app_error_state.dart';
 import 'package:app_ui_kit/src/templates/app_detail_template.dart';
@@ -58,7 +60,10 @@ class AppDetailPage extends StatelessWidget {
 
   Widget _buildMessagePage(Widget body) {
     return Scaffold(
-      appBar: AppBar(title: Text(title), actions: actions),
+      appBar: AppBar(
+        title: AppText(title, variant: AppTextVariant.titleLarge),
+        actions: actions,
+      ),
       body: body,
     );
   }

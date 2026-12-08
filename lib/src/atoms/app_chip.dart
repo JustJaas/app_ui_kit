@@ -1,5 +1,5 @@
-import 'package:app_ui_kit/src/tokens/app_radius.dart';
-import 'package:app_ui_kit/src/tokens/app_sizes.dart';
+import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
+import 'package:app_ui_kit/src/foundations/app_shapes.dart';
 import 'package:flutter/material.dart';
 
 /// Chip del sistema de diseño.
@@ -35,11 +35,11 @@ class AppChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final OutlinedBorder shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppRadius.pill),
+    const OutlinedBorder shape = RoundedRectangleBorder(
+      borderRadius: AppShapes.pill,
     );
     final Widget? avatar =
-        icon == null ? null : Icon(icon, size: AppSizes.iconSm);
+        icon == null ? null : Icon(icon, size: AppDimensions.iconSmall);
     final ValueChanged<bool>? selectCallback = onSelected;
 
     if (selectCallback == null && onDeleted == null) {

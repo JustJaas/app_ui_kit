@@ -10,7 +10,6 @@ class OrdersPageDemo extends StatefulWidget {
   State<OrdersPageDemo> createState() => _OrdersPageDemoState();
 }
 
-// El State es privado y vive junto a su widget (convención de Flutter).
 class _OrdersPageDemoState extends State<OrdersPageDemo> {
   static const List<String> _variations = <String>[
     'Con datos',

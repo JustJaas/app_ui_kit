@@ -1,4 +1,10 @@
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/atoms/app_button.dart';
+import 'package:app_ui_kit/src/atoms/app_button_size.dart';
+import 'package:app_ui_kit/src/atoms/app_button_variant.dart';
+import 'package:app_ui_kit/src/atoms/app_gap.dart';
+import 'package:app_ui_kit/src/atoms/app_text.dart';
+import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
+import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
 import 'package:flutter/material.dart';
 
 /// Bloque de una pantalla: un título (con una acción opcional a la derecha)
@@ -27,7 +33,6 @@ class AppSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextTheme textTheme = Theme.of(context).textTheme;
     final String? actionText = actionLabel;
     final VoidCallback? actionCallback = onAction;
 
@@ -36,12 +41,19 @@ class AppSection extends StatelessWidget {
       children: <Widget>[
         Row(
           children: <Widget>[
-            Expanded(child: Text(title, style: textTheme.titleMedium)),
+            Expanded(
+              child: AppText(title, variant: AppTextVariant.titleMedium),
+            ),
             if (actionText != null && actionCallback != null)
-              TextButton(onPressed: actionCallback, child: Text(actionText)),
+              AppButton(
+                label: actionText,
+                variant: AppButtonVariant.text,
+                size: AppButtonSize.small,
+                onPressed: actionCallback,
+              ),
           ],
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const AppGap.vertical(AppGapSize.sm),
         child,
       ],
     );

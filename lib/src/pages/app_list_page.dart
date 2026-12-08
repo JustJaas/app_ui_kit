@@ -1,9 +1,11 @@
+import 'package:app_ui_kit/src/atoms/app_gap.dart';
 import 'package:app_ui_kit/src/atoms/app_loader.dart';
 import 'package:app_ui_kit/src/common/app_content_status.dart';
+import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
 import 'package:app_ui_kit/src/organisms/app_empty_state.dart';
 import 'package:app_ui_kit/src/organisms/app_error_state.dart';
 import 'package:app_ui_kit/src/templates/app_list_template.dart';
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
 import 'package:flutter/material.dart';
 
 /// Página de lista lista para usar: `AppListTemplate` más el manejo de los
@@ -84,10 +86,10 @@ class AppListPage extends StatelessWidget {
   Widget _buildList() {
     final Widget list = ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+      padding: AppLayout.listEndPadding,
       itemCount: itemCount,
       separatorBuilder: (BuildContext context, int index) =>
-          const SizedBox(height: AppSpacing.sm),
+          const AppGap.vertical(AppGapSize.sm),
       itemBuilder: itemBuilder,
     );
     final RefreshCallback? refresh = onRefresh;

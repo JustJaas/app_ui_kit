@@ -1,7 +1,9 @@
 import 'package:app_ui_kit/src/atoms/app_button.dart';
 import 'package:app_ui_kit/src/atoms/app_button_variant.dart';
-import 'package:app_ui_kit/src/tokens/app_sizes.dart';
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/atoms/app_gap.dart';
+import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/molecules/app_state_message.dart';
 import 'package:flutter/material.dart';
 
 /// Mensaje de "no hay nada que mostrar": ícono, título, mensaje y una acción
@@ -38,41 +40,23 @@ class AppEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
-    final TextTheme textTheme = Theme.of(context).textTheme;
-    final String? messageText = message;
     final String? actionText = actionLabel;
     final VoidCallback? actionCallback = onAction;
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
+        padding: AppLayout.statePadding,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(
-              icon,
-              size: AppSizes.iconXl,
-              color: iconColor ?? colorScheme.outline,
+            AppStateMessage(
+              title: title,
+              message: message,
+              icon: icon,
+              iconColor: iconColor,
             ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: textTheme.titleMedium,
-            ),
-            if (messageText != null) ...<Widget>[
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                messageText,
-                textAlign: TextAlign.center,
-                style: textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
             if (actionText != null && actionCallback != null) ...<Widget>[
-              const SizedBox(height: AppSpacing.lg),
+              const AppGap.vertical(AppGapSize.lg),
               AppButton(
                 label: actionText,
                 onPressed: actionCallback,

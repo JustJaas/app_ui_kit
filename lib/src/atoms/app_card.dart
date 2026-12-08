@@ -1,10 +1,11 @@
-import 'package:app_ui_kit/src/molecules/app_card_variant.dart';
-import 'package:app_ui_kit/src/tokens/app_radius.dart';
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/atoms/app_card_variant.dart';
+import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/foundations/app_shapes.dart';
 import 'package:flutter/material.dart';
 
-/// Tarjeta del sistema de diseño. Agrupa contenido relacionado y puede ser
-/// pulsable.
+/// Superficie con bordes redondeados que agrupa contenido relacionado y puede
+/// ser pulsable. Es la base sobre la que otros componentes arman tarjetas.
 class AppCard extends StatelessWidget {
   /// Crea una tarjeta con el [child] indicado.
   const AppCard({
@@ -12,7 +13,7 @@ class AppCard extends StatelessWidget {
     required this.child,
     this.variant = AppCardVariant.elevated,
     this.onTap,
-    this.padding = const EdgeInsets.all(AppSpacing.md),
+    this.padding = AppLayout.cardPadding,
   });
 
   /// Contenido de la tarjeta.
@@ -34,14 +35,16 @@ class AppCard extends StatelessWidget {
     final VoidCallback? tapCallback = onTap;
 
     return Card(
-      elevation: variant == AppCardVariant.elevated ? 1 : 0,
+      elevation: variant == AppCardVariant.elevated
+          ? AppDimensions.cardElevation
+          : 0,
       color: variant == AppCardVariant.filled
           ? colorScheme.surfaceContainerHighest
           : colorScheme.surface,
       clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.lg),
+        borderRadius: AppShapes.card,
         side: variant == AppCardVariant.outlined
             ? BorderSide(color: colorScheme.outlineVariant)
             : BorderSide.none,

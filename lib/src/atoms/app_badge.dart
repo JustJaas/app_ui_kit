@@ -1,7 +1,7 @@
 import 'package:app_ui_kit/src/common/app_status_type.dart';
-import 'package:app_ui_kit/src/theme/app_status_colors.dart';
-import 'package:app_ui_kit/src/tokens/app_radius.dart';
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/foundations/app_status_colors.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/foundations/app_shapes.dart';
 import 'package:flutter/material.dart';
 
 /// Etiqueta pequeña que indica un estado (por ejemplo, "Activo" o "Pendiente").
@@ -25,13 +25,10 @@ class AppBadge extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
-      ),
+      padding: AppLayout.badgePadding,
       decoration: BoxDecoration(
         color: colors.background,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
+        borderRadius: AppShapes.pill,
       ),
       child: Text(
         label,

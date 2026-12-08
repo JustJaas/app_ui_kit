@@ -1,13 +1,13 @@
-import 'package:app_ui_kit/src/molecules/app_card.dart';
-import 'package:app_ui_kit/src/molecules/app_card_variant.dart';
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/atoms/app_card.dart';
+import 'package:app_ui_kit/src/atoms/app_card_variant.dart';
+import 'package:app_ui_kit/src/atoms/app_gap.dart';
+import 'package:app_ui_kit/src/atoms/app_text.dart';
+import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
+import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
 import 'package:flutter/material.dart';
 
 /// Fila de una lista: un elemento inicial opcional, título, subtítulo y un
 /// elemento final opcional, dentro de una tarjeta con borde.
-///
-/// Los textos largos se cortan con puntos suspensivos (máximo dos líneas), de
-/// modo que la fila nunca se desborda.
 class AppListItem extends StatelessWidget {
   /// Crea una fila de lista con el [title] indicado.
   const AppListItem({
@@ -36,7 +36,6 @@ class AppListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextTheme textTheme = Theme.of(context).textTheme;
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final String? subtitleText = subtitle;
     final Widget? leadingWidget = leading;
@@ -49,32 +48,25 @@ class AppListItem extends StatelessWidget {
         children: <Widget>[
           if (leadingWidget != null) ...<Widget>[
             leadingWidget,
-            const SizedBox(width: AppSpacing.md),
+            const AppGap.horizontal(AppGapSize.md),
           ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.titleSmall,
-                ),
+                AppText(title, variant: AppTextVariant.titleSmall, maxLines: 2),
                 if (subtitleText != null)
-                  Text(
+                  AppText(
                     subtitleText,
+                    variant: AppTextVariant.bodySmall,
+                    color: colorScheme.onSurfaceVariant,
                     maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
                   ),
               ],
             ),
           ),
           if (trailingWidget != null) ...<Widget>[
-            const SizedBox(width: AppSpacing.md),
+            const AppGap.horizontal(AppGapSize.md),
             trailingWidget,
           ],
         ],

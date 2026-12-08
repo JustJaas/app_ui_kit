@@ -37,7 +37,7 @@ void main() {
       await tester.tap(find.byType(AppButton));
 
       expect(taps, 0);
-      expect(find.byType(AppLoader), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
     testWidgets('queda deshabilitado cuando onPressed es null',

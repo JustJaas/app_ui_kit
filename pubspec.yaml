@@ -1,6 +1,6 @@
 name: app_ui_kit
 description: "Sistema de diseño para Flutter con tokens, tema claro/oscuro y componentes reutilizables organizados con Atomic Design."
-version: 1.0.0
+version: 1.2.0
 repository: https://github.com/JustJaas/app_ui_kit
 
 environment:

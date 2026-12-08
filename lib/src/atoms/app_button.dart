@@ -1,9 +1,8 @@
 import 'package:app_ui_kit/src/atoms/app_button_size.dart';
 import 'package:app_ui_kit/src/atoms/app_button_variant.dart';
-import 'package:app_ui_kit/src/atoms/app_loader.dart';
-import 'package:app_ui_kit/src/atoms/app_loader_size.dart';
-import 'package:app_ui_kit/src/tokens/app_sizes.dart';
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
+import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
 import 'package:flutter/material.dart';
 
 /// Botón del sistema de diseño, con variantes, tamaños y estado de carga.
@@ -27,6 +26,7 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.isLoading = false,
     this.isExpanded = false,
+    this.color,
   });
 
   /// Texto del botón.
@@ -50,29 +50,35 @@ class AppButton extends StatelessWidget {
   /// Si es `true`, el botón ocupa todo el ancho disponible.
   final bool isExpanded;
 
+  /// Color del texto en las variantes `outlined` y `text` (por ejemplo, sobre
+  /// un fondo de color). Si es `null` usa el color primario.
+  final Color? color;
+
   double get _height {
     return switch (size) {
-      AppButtonSize.small => AppSizes.buttonHeightSm,
-      AppButtonSize.medium => AppSizes.buttonHeightMd,
-      AppButtonSize.large => AppSizes.buttonHeightLg,
+      AppButtonSize.small => AppDimensions.buttonHeightSmall,
+      AppButtonSize.medium => AppDimensions.buttonHeightMedium,
+      AppButtonSize.large => AppDimensions.buttonHeightLarge,
     };
   }
 
   double get _horizontalPadding {
     return switch (size) {
-      AppButtonSize.small => AppSpacing.md,
-      AppButtonSize.medium => AppSpacing.lg,
-      AppButtonSize.large => AppSpacing.lg,
+      AppButtonSize.small => AppLayout.buttonPaddingSmall,
+      AppButtonSize.medium => AppLayout.buttonPaddingLarge,
+      AppButtonSize.large => AppLayout.buttonPaddingLarge,
     };
   }
 
-  // Color del contenido según la variante (se usa para el loader).
+  // Color del contenido según la variante (se usa también para el loader).
   Color _foregroundColor(ColorScheme colorScheme) {
     return switch (variant) {
       AppButtonVariant.primary => colorScheme.onPrimary,
       AppButtonVariant.secondary => colorScheme.onSecondaryContainer,
       AppButtonVariant.danger => colorScheme.onError,
-      AppButtonVariant.outlined || AppButtonVariant.text => colorScheme.primary,
+      AppButtonVariant.outlined ||
+      AppButtonVariant.text =>
+        color ?? colorScheme.primary,
     };
   }
 
@@ -84,31 +90,42 @@ class AppButton extends StatelessWidget {
       ),
     );
 
-    if (variant == AppButtonVariant.danger) {
-      return base.merge(
-        FilledButton.styleFrom(
-          backgroundColor: colorScheme.error,
-          foregroundColor: colorScheme.onError,
+    return switch (variant) {
+      AppButtonVariant.danger => base.merge(
+          FilledButton.styleFrom(
+            backgroundColor: colorScheme.error,
+            foregroundColor: colorScheme.onError,
+          ),
         ),
-      );
-    }
-    return base;
+      AppButtonVariant.outlined || AppButtonVariant.text => base.merge(
+          ButtonStyle(
+            foregroundColor: WidgetStatePropertyAll<Color>(
+              _foregroundColor(colorScheme),
+            ),
+          ),
+        ),
+      AppButtonVariant.primary || AppButtonVariant.secondary => base,
+    };
   }
 
   Widget _buildContent(ColorScheme colorScheme) {
     final Widget? leading = isLoading
-        ? AppLoader(
-            size: AppLoaderSize.small,
-            color: _foregroundColor(colorScheme),
+        ? SizedBox(
+            width: AppDimensions.loaderSmall,
+            height: AppDimensions.loaderSmall,
+            child: CircularProgressIndicator(
+              strokeWidth: AppDimensions.loaderStrokeSmall,
+              color: _foregroundColor(colorScheme),
+            ),
           )
-        : (icon == null ? null : Icon(icon, size: AppSizes.iconSm));
+        : (icon == null ? null : Icon(icon, size: AppDimensions.iconSmall));
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         if (leading != null) ...<Widget>[
           leading,
-          const SizedBox(width: AppSpacing.sm),
+          SizedBox(width: AppLayout.gap(AppGapSize.sm)),
         ],
         Flexible(
           child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),

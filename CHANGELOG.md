@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.0] - 2026-12-08
+
+### Added
+- Foundations
+
+## [1.1.0] - 2026-11-29
+
+### Added
+- Páginas: `AppLoginPage`, `AppListPage`, `AppDetailPage`.
+
 ## [1.0.0] - 2026-11-11
 
 ### Added

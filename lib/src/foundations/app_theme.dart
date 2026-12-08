@@ -1,12 +1,12 @@
-import 'package:app_ui_kit/src/theme/app_semantic_colors.dart';
+import 'package:app_ui_kit/src/foundations/app_semantic_colors.dart';
+import 'package:app_ui_kit/src/foundations/app_shapes.dart';
 import 'package:app_ui_kit/src/tokens/app_palette.dart';
-import 'package:app_ui_kit/src/tokens/app_radius.dart';
 import 'package:app_ui_kit/src/tokens/app_typography.dart';
 import 'package:flutter/material.dart';
 
 /// Tema de Material listo para usar en un `MaterialApp`.
 ///
-/// Convierte los tokens ([AppPalette], [AppTypography], [AppRadius]) en un
+/// Convierte los tokens ([AppPalette], [AppTypography]) y las formas ([AppShapes]) en un
 /// `ThemeData`. Todos los componentes del kit leen su aspecto de aquí.
 ///
 /// ```dart
@@ -83,8 +83,8 @@ class AppTheme {
   );
 
   static ThemeData _build(ColorScheme colorScheme, AppSemanticColors semantic) {
-    final RoundedRectangleBorder buttonShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppRadius.md),
+    const RoundedRectangleBorder buttonShape = RoundedRectangleBorder(
+      borderRadius: AppShapes.button,
     );
 
     return ThemeData(

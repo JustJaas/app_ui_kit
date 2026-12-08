@@ -1,10 +1,9 @@
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/atoms/app_text.dart';
+import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
 import 'package:flutter/material.dart';
 
 /// Plantilla para pantallas que muestran una lista o cuadrícula.
-///
-/// **Estructura:** barra superior, una zona opcional de encabezado (búsqueda o
-/// filtros), el cuerpo y un botón flotante opcional.
 ///
 /// La plantilla solo define el **diseño**; el contenido de cada zona lo decide
 /// la página. El [body] puede ser la lista, un `AppLoader` mientras carga, un
@@ -40,25 +39,17 @@ class AppListTemplate extends StatelessWidget {
     final Widget? headerWidget = header;
 
     return Scaffold(
-      appBar: AppBar(title: Text(title), actions: actions),
+      appBar: AppBar(
+        title: AppText(title, variant: AppTextVariant.titleLarge),
+        actions: actions,
+      ),
       floatingActionButton: floatingActionButton,
       body: Column(
         children: <Widget>[
           if (headerWidget != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                AppSpacing.md,
-              ),
-              child: headerWidget,
-            ),
+            Padding(padding: AppLayout.headerPadding, child: headerWidget),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: body,
-            ),
+            child: Padding(padding: AppLayout.bodyPadding, child: body),
           ),
         ],
       ),

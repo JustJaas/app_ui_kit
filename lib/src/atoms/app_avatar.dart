@@ -1,5 +1,5 @@
 import 'package:app_ui_kit/src/atoms/app_avatar_size.dart';
-import 'package:app_ui_kit/src/tokens/app_sizes.dart';
+import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
 import 'package:flutter/material.dart';
 
 /// Círculo que identifica a una persona: muestra sus iniciales o, si no hay
@@ -25,17 +25,17 @@ class AppAvatar extends StatelessWidget {
 
   double get _diameter {
     return switch (size) {
-      AppAvatarSize.small => AppSizes.avatarSm,
-      AppAvatarSize.medium => AppSizes.avatarMd,
-      AppAvatarSize.large => AppSizes.avatarLg,
+      AppAvatarSize.small => AppDimensions.avatarSmall,
+      AppAvatarSize.medium => AppDimensions.avatarMedium,
+      AppAvatarSize.large => AppDimensions.avatarLarge,
     };
   }
 
   double get _iconSize {
     return switch (size) {
-      AppAvatarSize.small => AppSizes.iconSm,
-      AppAvatarSize.medium => AppSizes.iconMd,
-      AppAvatarSize.large => AppSizes.iconLg,
+      AppAvatarSize.small => AppDimensions.iconSmall,
+      AppAvatarSize.medium => AppDimensions.iconMedium,
+      AppAvatarSize.large => AppDimensions.iconLarge,
     };
   }
 

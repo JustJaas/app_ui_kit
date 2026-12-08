@@ -1,4 +1,5 @@
-import 'package:app_ui_kit/src/tokens/app_radius.dart';
+import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
+import 'package:app_ui_kit/src/foundations/app_shapes.dart';
 import 'package:flutter/material.dart';
 
 /// Campo de texto del sistema de diseño.
@@ -83,9 +84,12 @@ class AppTextField extends StatefulWidget {
 class _AppTextFieldState extends State<AppTextField> {
   bool _obscured = true;
 
-  OutlineInputBorder _border(Color color, {double width = 1}) {
+  OutlineInputBorder _border(
+    Color color, {
+    double width = AppDimensions.borderWidth,
+  }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderRadius: AppShapes.field,
       borderSide: BorderSide(color: color, width: width),
     );
   }
@@ -128,9 +132,15 @@ class _AppTextFieldState extends State<AppTextField> {
         border: _border(colorScheme.outlineVariant),
         enabledBorder: _border(colorScheme.outlineVariant),
         disabledBorder: _border(colorScheme.outlineVariant),
-        focusedBorder: _border(colorScheme.primary, width: 2),
+        focusedBorder: _border(
+          colorScheme.primary,
+          width: AppDimensions.focusedBorderWidth,
+        ),
         errorBorder: _border(colorScheme.error),
-        focusedErrorBorder: _border(colorScheme.error, width: 2),
+        focusedErrorBorder: _border(
+          colorScheme.error,
+          width: AppDimensions.focusedBorderWidth,
+        ),
       ),
     );
   }

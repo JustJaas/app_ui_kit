@@ -201,7 +201,7 @@ void main() {
       await tester.tap(find.text('Entrar'));
 
       expect(submits, 0);
-      expect(find.byType(AppLoader), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
   });
 }

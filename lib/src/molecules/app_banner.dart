@@ -1,8 +1,16 @@
+import 'package:app_ui_kit/src/atoms/app_button.dart';
+import 'package:app_ui_kit/src/atoms/app_button_size.dart';
+import 'package:app_ui_kit/src/atoms/app_button_variant.dart';
+import 'package:app_ui_kit/src/atoms/app_gap.dart';
+import 'package:app_ui_kit/src/atoms/app_icon.dart';
+import 'package:app_ui_kit/src/atoms/app_icon_button.dart';
+import 'package:app_ui_kit/src/atoms/app_text.dart';
+import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
 import 'package:app_ui_kit/src/common/app_status_type.dart';
-import 'package:app_ui_kit/src/theme/app_status_colors.dart';
-import 'package:app_ui_kit/src/tokens/app_radius.dart';
-import 'package:app_ui_kit/src/tokens/app_sizes.dart';
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/foundations/app_shapes.dart';
+import 'package:app_ui_kit/src/foundations/app_status_colors.dart';
 import 'package:flutter/material.dart';
 
 /// Mensaje destacado dentro de una pantalla (información, éxito, advertencia
@@ -49,55 +57,48 @@ class AppBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppStatusColors colors = AppStatusColors.of(context, type);
-    final TextTheme textTheme = Theme.of(context).textTheme;
     final String? titleText = title;
     final String? actionText = actionLabel;
     final VoidCallback? actionCallback = onAction;
 
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: AppLayout.bannerPadding,
       decoration: BoxDecoration(
         color: colors.background,
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderRadius: AppShapes.banner,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Icon(_icon, color: colors.accent, size: AppSizes.iconMd),
-          const SizedBox(width: AppSpacing.sm),
+          AppIcon(_icon, color: colors.accent),
+          const AppGap.horizontal(AppGapSize.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 if (titleText != null)
-                  Text(
+                  AppText(
                     titleText,
-                    style: textTheme.titleSmall?.copyWith(
-                      color: colors.foreground,
-                    ),
-                  ),
-                Text(
-                  message,
-                  style: textTheme.bodyMedium?.copyWith(
+                    variant: AppTextVariant.titleSmall,
                     color: colors.foreground,
                   ),
-                ),
+                AppText(message, color: colors.foreground),
                 if (actionText != null && actionCallback != null)
-                  TextButton(
+                  AppButton(
+                    label: actionText,
+                    variant: AppButtonVariant.text,
+                    size: AppButtonSize.small,
+                    color: colors.foreground,
                     onPressed: actionCallback,
-                    style: TextButton.styleFrom(
-                      foregroundColor: colors.foreground,
-                      padding: EdgeInsets.zero,
-                    ),
-                    child: Text(actionText),
                   ),
               ],
             ),
           ),
           if (onClose != null)
-            IconButton(
+            AppIconButton(
+              icon: Icons.close,
               tooltip: 'Cerrar',
-              icon: Icon(Icons.close, color: colors.foreground),
+              color: colors.foreground,
               onPressed: onClose,
             ),
         ],

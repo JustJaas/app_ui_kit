@@ -1,10 +1,11 @@
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/atoms/app_gap.dart';
+import 'package:app_ui_kit/src/atoms/app_text.dart';
+import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
+import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
+import 'package:app_ui_kit/src/foundations/app_layout.dart';
 import 'package:flutter/material.dart';
 
 /// Plantilla para pantallas de detalle (perfil, ficha de un elemento).
-///
-/// **Estructura, de arriba abajo:** barra superior, banner opcional, cabecera
-/// (identidad del elemento), secciones y una acción fija al pie de la pantalla.
 class AppDetailTemplate extends StatelessWidget {
   /// Crea la plantilla con el [title], la [header] y las [sections] indicados.
   const AppDetailTemplate({
@@ -41,17 +42,20 @@ class AppDetailTemplate extends StatelessWidget {
     final Widget? bottomWidget = bottomAction;
 
     return Scaffold(
-      appBar: AppBar(title: Text(title), actions: actions),
+      appBar: AppBar(
+        title: AppText(title, variant: AppTextVariant.titleLarge),
+        actions: actions,
+      ),
       body: ListView(
-        padding: AppSpacing.screenPadding,
+        padding: AppLayout.screenPadding,
         children: <Widget>[
           if (bannerWidget != null) ...<Widget>[
             bannerWidget,
-            const SizedBox(height: AppSpacing.md),
+            const AppGap.vertical(AppGapSize.md),
           ],
           header,
           for (final Widget section in sections) ...<Widget>[
-            const SizedBox(height: AppSpacing.lg),
+            const AppGap.vertical(AppGapSize.lg),
             section,
           ],
         ],
@@ -60,7 +64,7 @@ class AppDetailTemplate extends StatelessWidget {
           ? null
           : SafeArea(
               child: Padding(
-                padding: AppSpacing.screenPadding,
+                padding: AppLayout.screenPadding,
                 child: bottomWidget,
               ),
             ),
