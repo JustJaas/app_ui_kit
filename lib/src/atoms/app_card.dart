@@ -1,7 +1,7 @@
 import 'package:app_ui_kit/src/atoms/app_card_variant.dart';
-import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
-import 'package:app_ui_kit/src/foundations/app_layout.dart';
-import 'package:app_ui_kit/src/foundations/app_shapes.dart';
+import 'package:app_ui_kit/src/tokens/app_dimensions.dart';
+import 'package:app_ui_kit/src/tokens/app_layout.dart';
+import 'package:app_ui_kit/src/tokens/app_shapes.dart';
 import 'package:flutter/material.dart';
 
 /// Superficie con bordes redondeados que agrupa contenido relacionado y puede

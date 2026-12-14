@@ -1,5 +1,5 @@
-import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
-import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/tokens/app_gap_size.dart';
+import 'package:app_ui_kit/src/tokens/app_layout.dart';
 import 'package:flutter/widgets.dart';
 
 /// Espacio vacío con un tamaño de la escala de espaciado. Sustituye a los

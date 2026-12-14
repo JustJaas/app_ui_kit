@@ -1,5 +1,5 @@
 import 'package:app_ui_kit/src/atoms/app_avatar_size.dart';
-import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
+import 'package:app_ui_kit/src/tokens/app_dimensions.dart';
 import 'package:flutter/material.dart';
 
 /// Círculo que identifica a una persona: muestra sus iniciales o, si no hay
@@ -78,9 +78,9 @@ class AppAvatar extends StatelessWidget {
           ? Icon(icon, size: _iconSize, color: colorScheme.onPrimaryContainer)
           : Text(
               initials,
-              style: _textStyle(textTheme)?.copyWith(
-                color: colorScheme.onPrimaryContainer,
-              ),
+              style: _textStyle(
+                textTheme,
+              )?.copyWith(color: colorScheme.onPrimaryContainer),
             ),
     );
   }

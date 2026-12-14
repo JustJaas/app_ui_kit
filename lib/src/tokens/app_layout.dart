@@ -1,5 +1,5 @@
-import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
-import 'package:app_ui_kit/src/tokens/app_spacing.dart';
+import 'package:app_ui_kit/src/foundations/app_spacing.dart';
+import 'package:app_ui_kit/src/tokens/app_gap_size.dart';
 import 'package:flutter/widgets.dart';
 
 /// Decisiones de espaciado de los componentes, expresadas con nombres que

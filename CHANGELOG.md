@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.1] - 2026-12-14
+
+### Added
+- Tokens & Foundations changed
+
 ## [1.2.0] - 2026-12-08
 
 ### Added

@@ -1,5 +1,5 @@
-import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
-import 'package:app_ui_kit/src/foundations/app_shapes.dart';
+import 'package:app_ui_kit/src/tokens/app_dimensions.dart';
+import 'package:app_ui_kit/src/tokens/app_shapes.dart';
 import 'package:flutter/material.dart';
 
 /// Campo de texto del sistema de diseño.

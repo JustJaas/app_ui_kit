@@ -1,5 +1,5 @@
-import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
-import 'package:app_ui_kit/src/foundations/app_shapes.dart';
+import 'package:app_ui_kit/src/tokens/app_dimensions.dart';
+import 'package:app_ui_kit/src/tokens/app_shapes.dart';
 import 'package:flutter/material.dart';
 
 /// Chip del sistema de diseño.
@@ -38,8 +38,9 @@ class AppChip extends StatelessWidget {
     const OutlinedBorder shape = RoundedRectangleBorder(
       borderRadius: AppShapes.pill,
     );
-    final Widget? avatar =
-        icon == null ? null : Icon(icon, size: AppDimensions.iconSmall);
+    final Widget? avatar = icon == null
+        ? null
+        : Icon(icon, size: AppDimensions.iconSmall);
     final ValueChanged<bool>? selectCallback = onSelected;
 
     if (selectCallback == null && onDeleted == null) {

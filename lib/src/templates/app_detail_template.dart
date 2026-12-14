@@ -1,8 +1,8 @@
 import 'package:app_ui_kit/src/atoms/app_gap.dart';
 import 'package:app_ui_kit/src/atoms/app_text.dart';
 import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
-import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
-import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/tokens/app_gap_size.dart';
+import 'package:app_ui_kit/src/tokens/app_layout.dart';
 import 'package:flutter/material.dart';
 
 /// Plantilla para pantallas de detalle (perfil, ficha de un elemento).

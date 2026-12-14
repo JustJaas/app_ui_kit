@@ -1,4 +1,4 @@
-import 'package:app_ui_kit/src/tokens/app_sizes.dart';
+import 'package:app_ui_kit/src/foundations/app_sizes.dart';
 
 /// Medidas fijas de los componentes. Traduce los tokens de `AppSizes` y agrega
 /// otras medidas que son decisiones de diseño (grosores, ancho máximo...).

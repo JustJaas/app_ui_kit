@@ -1,4 +1,4 @@
-import 'package:app_ui_kit/src/tokens/app_radius.dart';
+import 'package:app_ui_kit/src/foundations/app_radius.dart';
 import 'package:flutter/widgets.dart';
 
 /// Formas (bordes redondeados) de cada tipo de componente. Traduce los tokens

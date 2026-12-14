@@ -1,6 +1,6 @@
 import 'package:app_ui_kit/src/atoms/app_text.dart';
 import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
-import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/tokens/app_layout.dart';
 import 'package:flutter/material.dart';
 
 /// Plantilla para pantallas que muestran una lista o cuadrícula.

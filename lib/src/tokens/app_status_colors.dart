@@ -1,5 +1,5 @@
 import 'package:app_ui_kit/src/common/app_status_type.dart';
-import 'package:app_ui_kit/src/foundations/app_semantic_colors.dart';
+import 'package:app_ui_kit/src/tokens/app_semantic_colors.dart';
 import 'package:flutter/material.dart';
 
 /// Colores resueltos para un [AppStatusType] según el tema actual.
@@ -21,25 +21,25 @@ class AppStatusColors {
 
     return switch (type) {
       AppStatusType.info => AppStatusColors(
-          background: semantic.infoContainer,
-          foreground: semantic.onInfoContainer,
-          accent: semantic.info,
-        ),
+        background: semantic.infoContainer,
+        foreground: semantic.onInfoContainer,
+        accent: semantic.info,
+      ),
       AppStatusType.success => AppStatusColors(
-          background: semantic.successContainer,
-          foreground: semantic.onSuccessContainer,
-          accent: semantic.success,
-        ),
+        background: semantic.successContainer,
+        foreground: semantic.onSuccessContainer,
+        accent: semantic.success,
+      ),
       AppStatusType.warning => AppStatusColors(
-          background: semantic.warningContainer,
-          foreground: semantic.onWarningContainer,
-          accent: semantic.warning,
-        ),
+        background: semantic.warningContainer,
+        foreground: semantic.onWarningContainer,
+        accent: semantic.warning,
+      ),
       AppStatusType.error => AppStatusColors(
-          background: scheme.errorContainer,
-          foreground: scheme.onErrorContainer,
-          accent: scheme.error,
-        ),
+        background: scheme.errorContainer,
+        foreground: scheme.onErrorContainer,
+        accent: scheme.error,
+      ),
     };
   }
 

@@ -1,8 +1,8 @@
 import 'package:app_ui_kit/src/atoms/app_gap.dart';
 import 'package:app_ui_kit/src/atoms/app_loader.dart';
 import 'package:app_ui_kit/src/common/app_content_status.dart';
-import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
-import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/tokens/app_gap_size.dart';
+import 'package:app_ui_kit/src/tokens/app_layout.dart';
 import 'package:app_ui_kit/src/organisms/app_empty_state.dart';
 import 'package:app_ui_kit/src/organisms/app_error_state.dart';
 import 'package:app_ui_kit/src/templates/app_list_template.dart';
@@ -100,17 +100,20 @@ class AppListPage extends StatelessWidget {
 
   Widget _buildBody() {
     return switch (status) {
-      AppContentStatus.loading =>
-        Center(child: AppLoader(message: loadingMessage)),
-      AppContentStatus.error =>
-        AppErrorState(message: errorMessage, onRetry: onRetry),
+      AppContentStatus.loading => Center(
+        child: AppLoader(message: loadingMessage),
+      ),
+      AppContentStatus.error => AppErrorState(
+        message: errorMessage,
+        onRetry: onRetry,
+      ),
       AppContentStatus.empty => AppEmptyState(
-          title: emptyTitle,
-          message: emptyMessage,
-          icon: emptyIcon,
-          actionLabel: emptyActionLabel,
-          onAction: onEmptyAction,
-        ),
+        title: emptyTitle,
+        message: emptyMessage,
+        icon: emptyIcon,
+        actionLabel: emptyActionLabel,
+        onAction: onEmptyAction,
+      ),
       AppContentStatus.content => _buildList(),
     };
   }

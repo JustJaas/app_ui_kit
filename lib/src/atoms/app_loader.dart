@@ -1,7 +1,7 @@
 import 'package:app_ui_kit/src/atoms/app_loader_size.dart';
-import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
-import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
-import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/tokens/app_dimensions.dart';
+import 'package:app_ui_kit/src/tokens/app_gap_size.dart';
+import 'package:app_ui_kit/src/tokens/app_layout.dart';
 import 'package:flutter/material.dart';
 
 /// Indicador de carga circular, con un mensaje opcional debajo.

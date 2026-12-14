@@ -3,7 +3,7 @@ import 'package:app_ui_kit/src/atoms/app_icon.dart';
 import 'package:app_ui_kit/src/atoms/app_icon_size.dart';
 import 'package:app_ui_kit/src/atoms/app_text.dart';
 import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
-import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
+import 'package:app_ui_kit/src/tokens/app_gap_size.dart';
 import 'package:flutter/material.dart';
 
 /// Mensaje de un estado (vacío o error): ícono grande, título y mensaje,

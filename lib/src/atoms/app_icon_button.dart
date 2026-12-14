@@ -1,5 +1,5 @@
 import 'package:app_ui_kit/src/atoms/app_icon_size.dart';
-import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
+import 'package:app_ui_kit/src/tokens/app_dimensions.dart';
 import 'package:flutter/material.dart';
 
 /// Botón que solo muestra un ícono (cerrar, limpiar, mostrar contraseña...).

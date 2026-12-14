@@ -1,7 +1,7 @@
-import 'package:app_ui_kit/src/foundations/app_semantic_colors.dart';
-import 'package:app_ui_kit/src/foundations/app_shapes.dart';
-import 'package:app_ui_kit/src/tokens/app_palette.dart';
-import 'package:app_ui_kit/src/tokens/app_typography.dart';
+import 'package:app_ui_kit/src/foundations/app_palette.dart';
+import 'package:app_ui_kit/src/foundations/app_typography.dart';
+import 'package:app_ui_kit/src/tokens/app_semantic_colors.dart';
+import 'package:app_ui_kit/src/tokens/app_shapes.dart';
 import 'package:flutter/material.dart';
 
 /// Tema de Material listo para usar en un `MaterialApp`.

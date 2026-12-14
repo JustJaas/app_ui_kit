@@ -7,10 +7,10 @@ import 'package:app_ui_kit/src/atoms/app_icon_button.dart';
 import 'package:app_ui_kit/src/atoms/app_text.dart';
 import 'package:app_ui_kit/src/atoms/app_text_variant.dart';
 import 'package:app_ui_kit/src/common/app_status_type.dart';
-import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
-import 'package:app_ui_kit/src/foundations/app_layout.dart';
-import 'package:app_ui_kit/src/foundations/app_shapes.dart';
-import 'package:app_ui_kit/src/foundations/app_status_colors.dart';
+import 'package:app_ui_kit/src/tokens/app_gap_size.dart';
+import 'package:app_ui_kit/src/tokens/app_layout.dart';
+import 'package:app_ui_kit/src/tokens/app_shapes.dart';
+import 'package:app_ui_kit/src/tokens/app_status_colors.dart';
 import 'package:flutter/material.dart';
 
 /// Mensaje destacado dentro de una pantalla (información, éxito, advertencia

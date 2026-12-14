@@ -1,8 +1,8 @@
 import 'package:app_ui_kit/src/atoms/app_button_size.dart';
 import 'package:app_ui_kit/src/atoms/app_button_variant.dart';
-import 'package:app_ui_kit/src/foundations/app_dimensions.dart';
-import 'package:app_ui_kit/src/foundations/app_gap_size.dart';
-import 'package:app_ui_kit/src/foundations/app_layout.dart';
+import 'package:app_ui_kit/src/tokens/app_dimensions.dart';
+import 'package:app_ui_kit/src/tokens/app_gap_size.dart';
+import 'package:app_ui_kit/src/tokens/app_layout.dart';
 import 'package:flutter/material.dart';
 
 /// Botón del sistema de diseño, con variantes, tamaños y estado de carga.
@@ -77,8 +77,7 @@ class AppButton extends StatelessWidget {
       AppButtonVariant.secondary => colorScheme.onSecondaryContainer,
       AppButtonVariant.danger => colorScheme.onError,
       AppButtonVariant.outlined ||
-      AppButtonVariant.text =>
-        color ?? colorScheme.primary,
+      AppButtonVariant.text => color ?? colorScheme.primary,
     };
   }
 
@@ -92,18 +91,18 @@ class AppButton extends StatelessWidget {
 
     return switch (variant) {
       AppButtonVariant.danger => base.merge(
-          FilledButton.styleFrom(
-            backgroundColor: colorScheme.error,
-            foregroundColor: colorScheme.onError,
-          ),
+        FilledButton.styleFrom(
+          backgroundColor: colorScheme.error,
+          foregroundColor: colorScheme.onError,
         ),
+      ),
       AppButtonVariant.outlined || AppButtonVariant.text => base.merge(
-          ButtonStyle(
-            foregroundColor: WidgetStatePropertyAll<Color>(
-              _foregroundColor(colorScheme),
-            ),
+        ButtonStyle(
+          foregroundColor: WidgetStatePropertyAll<Color>(
+            _foregroundColor(colorScheme),
           ),
         ),
+      ),
       AppButtonVariant.primary || AppButtonVariant.secondary => base,
     };
   }
@@ -144,30 +143,31 @@ class AppButton extends StatelessWidget {
 
     // Mientras carga, el botón sigue "habilitado" visualmente (para que el
     // loader se vea bien) pero ignora los toques.
-    final VoidCallback? handler =
-        onPressed == null ? null : (isLoading ? _doNothing : onPressed);
+    final VoidCallback? handler = onPressed == null
+        ? null
+        : (isLoading ? _doNothing : onPressed);
 
     final Widget button = switch (variant) {
       AppButtonVariant.primary || AppButtonVariant.danger => FilledButton(
-          onPressed: handler,
-          style: style,
-          child: content,
-        ),
+        onPressed: handler,
+        style: style,
+        child: content,
+      ),
       AppButtonVariant.secondary => FilledButton.tonal(
-          onPressed: handler,
-          style: style,
-          child: content,
-        ),
+        onPressed: handler,
+        style: style,
+        child: content,
+      ),
       AppButtonVariant.outlined => OutlinedButton(
-          onPressed: handler,
-          style: style,
-          child: content,
-        ),
+        onPressed: handler,
+        style: style,
+        child: content,
+      ),
       AppButtonVariant.text => TextButton(
-          onPressed: handler,
-          style: style,
-          child: content,
-        ),
+        onPressed: handler,
+        style: style,
+        child: content,
+      ),
     };
 
     return isExpanded
